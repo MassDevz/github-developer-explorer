@@ -1,0 +1,33 @@
+@import "tailwindcss";
+::-webkit-scrollbar {
+    width: 10px;
+    height: 0;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #111;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: rgb(124, 204, 124);
+    border-radius: 999px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(124, 204, 124);
+  }
+
+  select option {
+    background-color: #191919;
+    color: rgb(124, 204, 124);
+  }
+  
+  select option:hover {
+    background-color: rgb(124, 204, 124);
+    color: #111;
+  }
+  
+  select option:checked {
+    background-color: rgb(187 247 208);
+    color: #111;
+  }
