@@ -122,7 +122,7 @@ function Github() {
   return (
     <div className="w-full min-h-screen bg-[#212121] px-5 sm:px-8 lg:px-12 py-8 sm:py-12 flex flex-col lg:flex-row items-start justify-center gap-8">
       <GitHubProfile userData={userData} />
-      <Repos repoData={repoData} />
+      <Repos repoData={repoData} owner={userData.login} />
     </div>
   );
 }

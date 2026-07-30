@@ -2,11 +2,13 @@ import React, { useState } from "react";
 import { FaSearch } from "react-icons/fa";
 import { IoIosArrowDown } from "react-icons/io";
 import ReposCard from "./ReposCard";
+import ChatModal from "../Chat/ChatModal";
 
-function Repos({ repoData }) {
+function Repos({ repoData, owner }) {
   const [open, setOpen] = useState(false);
   const [sortBy, setSortBy] = useState("Stars");
   const [query, setQuery] = useState("");
+  const [chatRepo, setChatRepo] = useState(null);
 
   const options = ["Stars", "Latest", "Updated"];
 
@@ -83,14 +85,28 @@ function Repos({ repoData }) {
       <div className="w-full max-h-[75vh] flex gap-4 overflow-y-auto overflow-x-hidden flex-wrap mt-8 pr-1">
         {filteredRepos.length > 0 ? (
           filteredRepos.map((repo) => (
-            <ReposCard key={repo.id} repoData={repo} />
+            <ReposCard
+              key={repo.id}
+              repoData={repo}
+              onChat={(repoData) => setChatRepo(repoData)}
+            />
           ))
         ) : (
           <h1 className="text-green-100/70 text-lg">No repositories found.</h1>
         )}
       </div>
+
+      {/* Chat Modal */}
+      {chatRepo && (
+        <ChatModal
+          owner={owner}
+          repo={chatRepo.name}
+          onClose={() => setChatRepo(null)}
+        />
+      )}
     </div>
   );
 }
 
 export default Repos;
+
